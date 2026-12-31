@@ -52,7 +52,7 @@ export function readZip(b) {
 // Every picture that the monsters of a pack ask for, without the part of the sheet
 export const pictures = monsters => [...new Set((monsters?.monsters ?? []).flatMap(m => Object.values(m?.sprites ?? {}).flat()).filter(p => typeof p === 'string').map(p => p.split('#')[0]))];
 
-// has: is this file in the pack. Throws a Problem, or gives what to show about the pack.
+// Secret monsters are not counted. has: is this file in the pack. Throws a Problem, or gives what to show about the pack.
 export function judge(manifest, monsters, size, has) {
   if (manifest?.format !== 'vtam') throw new Problem('There is no v-tama pack at this link.');
   if (manifest.formatVersion > FORMAT) throw new Problem('The pack is in a newer format than this check knows.');
@@ -62,7 +62,7 @@ export function judge(manifest, monsters, size, has) {
   if (missing.length) throw new Problem(`${missing.length} pictures are missing, such as ${plain(missing[0])}.`);
   const name = manifest.name || manifest.pack?.title;
   if (!name) throw new Problem('The pack has no name. Add one in the game under "About this file", or as "name" in manifest.json.');
-  return {name, text: manifest.description || manifest.pack?.text || '', monsters: +manifest.contains?.monsters || 0, icon: !!manifest.icon, mb: size / 1e6};
+  return {name, text: manifest.description || manifest.pack?.text || '', monsters: Array.isArray(monsters?.monsters) ? monsters.monsters.filter(m => !m?.secret).length : 0, icon: !!manifest.icon, mb: size / 1e6};
 }
 
 // Words written by strangers, for a comment: no links, mentions, pictures or formatting

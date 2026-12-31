@@ -76,4 +76,7 @@ for (const [name, repos, link, want] of [
   for (const r of Object.values(repos)) for (const k in r) if (r[k] === undefined) delete r[k];
   const w = world({repos}); await w.go(body(link), 'opened', 'boss', 'boss'); assert.match(w.comments[0].body, want); assert.equal(w.list.packs.length, 0); assert.equal(w.closed, false);
 });
+test('secret monsters are not counted', async () => {
+  const w = world({repos: {'ann/forest': pack({}, {monsters: [{id: 'a'}, {id: 'b'}, {id: 'c', secret: true}]})}}); await w.go(body('ann/forest')); assert.match(w.comments[0].body, /\| 2 \| 0\.0 MB/);
+});
 test('the first answer of a heading counts', () => assert.equal(answers('### A\n\n1\n\n### A\n\n2').A, '1'));
