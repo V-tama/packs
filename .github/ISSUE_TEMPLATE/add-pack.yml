@@ -1,0 +1,51 @@
+name: Add a pack
+description: Ask to list your pack in the game, under Find packs.
+title: "Add a pack"
+labels: ["pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your pack stays in your own repository. The game reads its name, icon and description from there, so you can change them whenever you like.
+        A check answers below in about a minute. After that, a person looks at the pack before it is listed.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the pack
+      description: A public GitHub repository, or a branch, folder or .vtam file in it.
+      placeholder: https://github.com/name/repository
+    validations:
+      required: true
+  - type: dropdown
+    id: art
+    attributes:
+      label: Characters and art
+      options:
+        - I made them, or may share them
+        - They are based on someone else's work (fan pack)
+    validations:
+      required: true
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Tags
+      description: Choose up to four.
+      multiple: true
+      options:
+        - Original
+        - Animals
+        - Dragons
+        - Robots
+        - Plants
+        - Food
+        - Fantasy
+        - Spooky
+        - Cute
+        - Big collection
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: My pack follows the [rules](https://github.com/V-tama/packs/blob/main/RULES.md).
+          required: true

@@ -1,0 +1,30 @@
+name: Report a pack
+description: Something in a listed pack breaks the rules, or uses your work.
+title: "Report a pack"
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. Please leave out private details.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the pack
+    validations:
+      required: true
+  - type: dropdown
+    id: why
+    attributes:
+      label: What is wrong?
+      options:
+        - It is not suitable for all ages
+        - It uses my work without permission
+        - It is not what it says it is
+        - It does not work
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Tell us more
