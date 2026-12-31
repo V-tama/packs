@@ -3,8 +3,18 @@
     {
       "link": "https://github.com/V-tama/V-tama/tree/sample/packs/unpacked/clay-family",
       "branch": "sample/packs",
-      "tags": ["Original"],
+      "tags": [
+        "Original"
+      ],
       "fan": false,
+      "added": "2026-12-31"
+    },
+    {
+      "link": "https://github.com/StavSaad/v-tama-digimon",
+      "tags": [
+        "Big collection"
+      ],
+      "fan": true,
       "added": "2026-12-31"
     }
   ]
