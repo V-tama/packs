@@ -1,0 +1,11 @@
+{
+  "packs": [
+    {
+      "link": "https://github.com/V-tama/V-tama/tree/sample/packs/unpacked/clay-family",
+      "branch": "sample/packs",
+      "tags": ["Original"],
+      "fan": false,
+      "added": "2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Checks a pack once when someone sends it in, and adds it to packs.json when someone with write access approves it.
+name: Packs
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  form:
+    # Text from the form is only read from the event file, never put into a command.
+    if: >-
+      github.event_name == 'issues' && github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'pack') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    concurrency:
+      group: form-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node tools/form.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  list:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node tools/list.mjs && node --test tools/form.test.mjs
